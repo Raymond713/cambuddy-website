@@ -6,27 +6,43 @@
     <title>CamBuddy - 私隱政策 Privacy Policy</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            background: linear-gradient(135deg, #FFFDF8 0%, #FBF6EB 50%, #FFF0E1 100%);
-            color: #2D2A26;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&family=Noto+Serif+TC:wght@500;600&display=swap">
+    <!-- Same "milk tea" palette as the app and the home page -->
+    <style type="text/tailwindcss">
+        @theme {
+            --color-cream: #FBF7F2;
+            --color-foam: #F5ECE4;
+            --color-stroke: #EADFD6;
+            --color-cocoa: #3B2F2A;
+            --color-cocoa-soft: #857066;
+            --color-rose: #CC6A55;
+            --font-serif: "Noto Serif TC", "Noto Serif SC", Georgia, "Times New Roman", serif;
         }
     </style>
+    <style>
+        body {
+            background: #FBF7F2;
+            color: #3B2F2A;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+        }
+        html[lang="zh-CN"] .font-serif { font-family: "Noto Serif SC", "Noto Serif TC", Georgia, serif; }
+    </style>
 </head>
-<body class="antialiased selection:bg-amber-500 selection:text-white flex flex-col min-h-screen">
+<body class="antialiased selection:bg-rose selection:text-white flex flex-col min-h-screen">
 
     <!-- Header Navigation -->
-    <nav class="container mx-auto px-6 py-5 flex justify-between items-center border-b border-amber-900/10">
-        <a href="index.html" class="text-xl md:text-2xl font-bold flex items-center gap-3 tracking-wide hover:opacity-90 transition">
-            <img src="icon.png" alt="CamBuddy Icon" class="w-9 h-9 rounded-xl shadow-md border border-amber-900/10">
-            <span class="bg-gradient-to-r from-amber-700 to-orange-600 bg-clip-text text-transparent font-extrabold" data-lang="navTitle">CamBuddy</span>
+    <nav class="container mx-auto px-6 py-5 flex justify-between items-center border-b border-stroke">
+        <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition">
+            <img src="icon.png" alt="CamBuddy Icon" class="w-10 h-10 rounded-2xl shadow-md border border-stroke">
+            <span class="font-serif text-2xl text-cocoa" data-lang="navTitle">CamBuddy</span>
         </a>
         <div class="flex items-center gap-4 md:gap-6">
-            <a href="index.html" data-lang="navHome" class="text-amber-900/70 hover:text-amber-900 transition text-sm md:text-base font-medium">返回主頁</a>
+            <a href="index.html" data-lang="navHome" class="text-cocoa-soft hover:text-cocoa transition text-sm md:text-base font-medium">返回主頁</a>
 
             <div class="relative inline-block text-left">
-                <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-white/85 text-amber-900 border border-amber-900/20 rounded-xl px-3 py-1.5 text-xs md:text-sm focus:outline-none focus:border-amber-600 cursor-pointer shadow-sm">
+                <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-white text-cocoa border border-stroke rounded-xl px-3 py-1.5 text-xs md:text-sm focus:outline-none focus:border-rose cursor-pointer" aria-label="Language">
                     <option value="zh-HK">繁體中文</option>
                     <option value="zh-CN">简体中文</option>
                     <option value="en">English</option>
@@ -37,11 +53,11 @@
 
     <!-- Main Content Container -->
     <main class="container mx-auto px-6 py-12 flex-grow max-w-4xl">
-        <div class="bg-white/70 backdrop-blur-md border border-amber-900/10 rounded-3xl p-6 md:p-12 shadow-xl">
-            <h1 class="text-3xl md:text-4xl font-extrabold mb-2 tracking-tight text-amber-950" data-lang="pageTitle">私隱政策 Privacy Policy</h1>
-            <p class="text-xs md:text-sm text-orange-600 font-mono mb-8 font-semibold" data-lang="lastUpdated">最後更新日期：2026年11月</p>
+        <div class="bg-white border border-stroke rounded-3xl p-6 md:p-12 shadow-sm">
+            <h1 class="font-serif text-3xl md:text-4xl mb-2 text-cocoa" data-lang="pageTitle">私隱政策 Privacy Policy</h1>
+            <p class="text-xs md:text-sm text-rose mb-8 font-medium" data-lang="lastUpdated">最後更新日期：2026年11月</p>
 
-            <div class="space-y-8 text-amber-900/80 leading-relaxed text-sm md:text-base">
+            <div class="space-y-8 text-cocoa-soft leading-relaxed text-sm md:text-base">
 
                 <section>
                     <p data-lang="introText">
@@ -49,69 +65,84 @@
                     </p>
                 </section>
 
-                <hr class="border-amber-900/10">
+                <hr class="border-stroke">
 
                 <section>
-                    <h2 class="text-xl font-bold text-amber-950 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-wifi text-orange-600"></i> <span data-lang="sec1Title">本地連線與數據隱私 (Local Connectivity &amp; Privacy)</span>
+                    <h2 class="font-serif text-xl text-cocoa mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-wifi text-rose"></i> <span data-lang="sec1Title">本地連線與數據隱私 (Local Connectivity &amp; Privacy)</span>
                     </h2>
                     <p class="mb-3" data-lang="sec1Desc">
                         CamBuddy 是一款雙機遠端相機控制應用程式。「相機主機端」與「遙控端」之間的即時畫面、相片與控制指令，只會經由主機端自行建立的配對熱點 (Local-Only Hotspot)，或兩部手機所連接的同一個 Wi-Fi 網路，在兩部手機之間直接傳輸。
                     </p>
-                    <p class="font-semibold text-orange-700" data-lang="sec1Highlight">
+                    <p class="font-medium text-cocoa bg-foam rounded-2xl p-4" data-lang="sec1Highlight">
                         我們不會將您的任何相片、影片、即時畫面或個人數據上傳至任何雲端伺服器或第三方。所有拍攝的相片與影片只會儲存在您的手機上（「CamBuddy」相簿），而且不含任何位置資訊。
                     </p>
                 </section>
 
-                <hr class="border-amber-900/10">
+                <hr class="border-stroke">
 
                 <section>
-                    <h2 class="text-xl font-bold text-amber-950 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-key text-orange-600"></i> <span data-lang="sec2Title">應用程式權限使用說明 (App Permissions)</span>
+                    <h2 class="font-serif text-xl text-cocoa mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-key text-rose"></i> <span data-lang="sec2Title">應用程式權限使用說明 (App Permissions)</span>
                     </h2>
                     <p class="mb-3" data-lang="sec2Desc">
                         為提供完整的遙控拍攝功能，應用程式會在需要時要求以下系統權限：
                     </p>
-                    <ul class="list-disc list-inside space-y-2 text-amber-900/90 pl-2">
-                        <li><strong class="text-amber-950 font-semibold" data-lang="permCamTitle">相機權限 (Camera)：</strong><span data-lang="permCamDesc">讓「相機主機端」取景、拍照與錄影，以及讓「遙控端」掃描 QR Code 進行配對。</span></li>
-                        <li><strong class="text-amber-950 font-semibold" data-lang="permMicTitle">麥克風權限 (Microphone)：</strong><span data-lang="permMicDesc">只在「相機主機端」錄影時使用，用於錄下影片的聲音。聲音只會儲存在影片檔案中，不會傳送到任何地方。</span></li>
-                        <li><strong class="text-amber-950 font-semibold" data-lang="permLocTitle">位置與附近裝置權限 (Location / Nearby Wi-Fi Devices)：</strong><span data-lang="permLocDesc">Android 系統要求此權限才能建立配對熱點（Android 12 或以前為「位置」權限，Android 13 或以後為「附近的 Wi-Fi 裝置」權限）。CamBuddy 不會讀取、記錄或追蹤您的位置。</span></li>
-                        <li><strong class="text-amber-950 font-semibold" data-lang="permStorageTitle">儲存權限 (Storage)：</strong><span data-lang="permStorageDesc">只有 Android 9 或以前的手機需要，用於將相片與影片儲存到相簿（DCIM/CamBuddy）。Android 10 或以後不需要此權限。</span></li>
-                        <li><strong class="text-amber-950 font-semibold" data-lang="permNetTitle">網路與 Wi-Fi 狀態權限 (Network / Wi-Fi)：</strong><span data-lang="permNetDesc">用於兩部手機之間的直接連線，以及讓遙控端加入主機的配對熱點。CamBuddy 本身不會連線到任何網際網路伺服器。</span></li>
+                    <ul class="list-disc list-inside space-y-2 text-cocoa-soft pl-2">
+                        <li><strong class="text-cocoa font-semibold" data-lang="permCamTitle">相機權限 (Camera)：</strong><span data-lang="permCamDesc">讓「相機主機端」取景、拍照與錄影，以及讓「遙控端」掃描 QR Code 進行配對。</span></li>
+                        <li><strong class="text-cocoa font-semibold" data-lang="permMicTitle">麥克風權限 (Microphone)：</strong><span data-lang="permMicDesc">只在「相機主機端」錄影時使用，用於錄下影片的聲音。聲音只會儲存在影片檔案中，不會傳送到任何地方。</span></li>
+                        <li><strong class="text-cocoa font-semibold" data-lang="permLocTitle">位置與附近裝置權限 (Location / Nearby Wi-Fi Devices)：</strong><span data-lang="permLocDesc">Android 系統要求此權限才能建立配對熱點（Android 12 或以前為「位置」權限，Android 13 或以後為「附近的 Wi-Fi 裝置」權限）。CamBuddy 不會讀取、記錄或追蹤您的位置。</span></li>
+                        <li><strong class="text-cocoa font-semibold" data-lang="permStorageTitle">儲存權限 (Storage)：</strong><span data-lang="permStorageDesc">只有 Android 9 或以前的手機需要，用於將相片與影片儲存到相簿（DCIM/CamBuddy）。Android 10 或以後不需要此權限。</span></li>
+                        <li><strong class="text-cocoa font-semibold" data-lang="permNetTitle">網路與 Wi-Fi 狀態權限 (Network / Wi-Fi)：</strong><span data-lang="permNetDesc">用於兩部手機之間的直接連線，以及讓遙控端加入主機的配對熱點。CamBuddy 本身不會連線到任何網際網路伺服器。</span></li>
                     </ul>
                 </section>
 
-                <hr class="border-amber-900/10">
+                <hr class="border-stroke">
 
                 <section>
-                    <h2 class="text-xl font-bold text-amber-950 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-shield-halved text-orange-600"></i> <span data-lang="sec3Title">第三方服務 (Third-Party Services)</span>
+                    <h2 class="font-serif text-xl text-cocoa mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-rose"></i> <span data-lang="sec6Title">相片編輯 (Photo Editor)</span>
+                    </h2>
+                    <p class="mb-3" data-lang="sec6Desc">「相片編輯」所有處理都在您的手機上進行，相片不會上傳到任何伺服器。</p>
+                    <ul class="list-disc list-inside space-y-2 text-cocoa-soft pl-2">
+                        <li><strong class="text-cocoa font-semibold" data-lang="editPickTitle">選擇相片：</strong><span data-lang="editPickDesc">透過 Android 系統的相片選擇器開啟相片。CamBuddy 只能讀取您親自選擇的相片，不需要讀取整個相簿的權限。</span></li>
+                        <li><strong class="text-cocoa font-semibold" data-lang="editSaveTitle">儲存：</strong><span data-lang="editSaveDesc">編輯後的相片會另存為新檔案，放在「CamBuddy」相簿；原本的相片不會被修改。</span></li>
+                        <li><strong class="text-cocoa font-semibold" data-lang="editExifTitle">拍攝資料 (EXIF)：</strong><span data-lang="editExifDesc">「保留相機 EXIF 資訊」預設開啟。如原相片含拍攝時間、機型或位置等資料，匯出的 JPEG 相片會保留這些資料。如不想保留，可在「匯出」中關閉此選項。</span></li>
+                        <li><strong class="text-cocoa font-semibold" data-lang="editShareTitle">分享：</strong><span data-lang="editShareDesc">按「分享」時，相片會經 Android 的分享選單傳送到您選擇的 App，之後如何處理由該 App 及其私隱政策決定。</span></li>
+                    </ul>
+                </section>
+
+                <hr class="border-stroke">
+
+                <section>
+                    <h2 class="font-serif text-xl text-cocoa mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-rose"></i> <span data-lang="sec3Title">第三方服務 (Third-Party Services)</span>
                     </h2>
                     <p class="mb-3" data-lang="sec3Desc">
                         CamBuddy 使用 Google ML Kit 在手機上直接辨識 QR Code，QR Code 的內容與鏡頭畫面不會被傳送出去。Google ML Kit 會向 Google 傳送匿名的診斷與使用數據，例如手機型號、Android 版本、應用程式名稱與版本、效能數據及錯誤代碼，以改善其服務。這些數據經 HTTPS 加密傳送，不包含您的相片、影片或個人身份資料，Google 亦不會將其分享給其他第三方。CamBuddy 沒有使用任何廣告、統計分析或崩潰回報服務。
                     </p>
-                    <ul class="list-disc list-inside space-y-1 text-orange-700 text-sm font-medium pl-2">
+                    <ul class="list-disc list-inside space-y-1 text-rose text-sm font-medium pl-2">
                         <li><a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer" class="hover:underline">Google ML Kit Data Disclosure</a></li>
                         <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="hover:underline">Google Privacy Policy</a></li>
                     </ul>
                 </section>
 
-                <hr class="border-amber-900/10">
+                <hr class="border-stroke">
 
                 <section>
-                    <h2 class="text-xl font-bold text-amber-950 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-arrows-rotate text-orange-600"></i> <span data-lang="sec4Title">條款變更 (Changes to This Policy)</span>
+                    <h2 class="font-serif text-xl text-cocoa mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-rotate text-rose"></i> <span data-lang="sec4Title">條款變更 (Changes to This Policy)</span>
                     </h2>
                     <p data-lang="sec4Desc">
                         我們可能會不定期更新私隱政策。建議您定期瀏覽此頁面以了解最新變更。更新後的私隱政策一經在此頁面發布即刻生效。
                     </p>
                 </section>
 
-                <hr class="border-amber-900/10">
+                <hr class="border-stroke">
 
                 <section>
-                    <h2 class="text-xl font-bold text-amber-950 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-envelope text-orange-600"></i> <span data-lang="sec5Title">聯絡我們 (Contact Us)</span>
+                    <h2 class="font-serif text-xl text-cocoa mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-rose"></i> <span data-lang="sec5Title">聯絡我們 (Contact Us)</span>
                     </h2>
                     <p data-lang="sec5Desc">
                         如果您對本私隱政策有任何疑問或建議，歡迎透過 Google Play 商店 CamBuddy 頁面上列出的開發者電郵與我們聯絡。
@@ -123,10 +154,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-amber-900/10 py-8 text-center text-xs text-amber-900/60">
+    <footer class="border-t border-stroke py-8 text-center text-xs text-cocoa-soft">
         <p>&copy; 2026 <span data-lang="navTitle">CamBuddy</span>. All rights reserved. Designed by Raymond.</p>
         <p class="mt-2">
-           <a href="privacy.html" class="text-amber-900/80 hover:text-orange-600 underline transition">Privacy Policy</a>
+           <a href="privacy.html" class="text-cocoa hover:text-rose underline transition">Privacy Policy</a>
         </p>
     </footer>
 
@@ -137,11 +168,11 @@
                 navTitle: 'CamBuddy',
                 navHome: '返回主頁',
                 pageTitle: '私隱政策 Privacy Policy',
-                lastUpdated: '最後更新日期：2026年11月',
+                lastUpdated: '最後更新日期：2026年12月',
                 introText: 'CamBuddy (本服務) 非常重視您的個人私隱。本私隱政策說明我們如何處理您在存取與使用 CamBuddy 應用程式時的相關數據與權限。',
                 sec1Title: '本地連線與數據隱私 (Local Connectivity & Privacy)',
                 sec1Desc: 'CamBuddy 是一款雙機遠端相機控制應用程式。「相機主機端」與「遙控端」之間的即時畫面、相片與控制指令，只會經由主機端自行建立的配對熱點 (Local-Only Hotspot)，或兩部手機所連接的同一個 Wi-Fi 網路，在兩部手機之間直接傳輸。',
-                sec1Highlight: '我們不會將您的任何相片、影片、即時畫面或個人數據上傳至任何雲端伺服器或第三方。所有拍攝的相片與影片只會儲存在您的手機上（「CamBuddy」相簿），而且不含任何位置資訊。',
+                sec1Highlight: '我們不會將您的任何相片、影片、即時畫面或個人數據上傳至任何雲端伺服器或第三方。所有相片與影片只會儲存在您的手機上（「CamBuddy」相簿）。用 CamBuddy 拍攝的相片與影片不含任何位置資訊；「相片編輯」如何處理原相片的資料，請見下文。',
                 sec2Title: '應用程式權限使用說明 (App Permissions)',
                 sec2Desc: '為提供完整的遙控拍攝功能，應用程式會在需要時要求以下系統權限：',
                 permCamTitle: '相機權限 (Camera)：',
@@ -154,6 +185,16 @@
                 permStorageDesc: '只有 Android 9 或以前的手機需要，用於將相片與影片儲存到相簿（DCIM/CamBuddy）。Android 10 或以後不需要此權限。',
                 permNetTitle: '網路與 Wi-Fi 狀態權限 (Network / Wi-Fi)：',
                 permNetDesc: '用於兩部手機之間的直接連線，以及讓遙控端加入主機的配對熱點。CamBuddy 本身不會連線到任何網際網路伺服器。',
+                sec6Title: '相片編輯 (Photo Editor)',
+                sec6Desc: '「相片編輯」所有處理都在您的手機上進行，相片不會上傳到任何伺服器。',
+                editPickTitle: '選擇相片：',
+                editPickDesc: '透過 Android 系統的相片選擇器開啟相片。CamBuddy 只能讀取您親自選擇的相片，不需要讀取整個相簿的權限。',
+                editSaveTitle: '儲存：',
+                editSaveDesc: '編輯後的相片會另存為新檔案，放在「CamBuddy」相簿；原本的相片不會被修改。',
+                editExifTitle: '拍攝資料 (EXIF)：',
+                editExifDesc: '「保留相機 EXIF 資訊」預設開啟。如原相片含拍攝時間、機型或位置等資料，匯出的 JPEG 相片會保留這些資料。如不想保留，可在「匯出」中關閉此選項。',
+                editShareTitle: '分享：',
+                editShareDesc: '按「分享」時，相片會經 Android 的分享選單傳送到您選擇的 App，之後如何處理由該 App 及其私隱政策決定。',
                 sec3Title: '第三方服務 (Third-Party Services)',
                 sec3Desc: 'CamBuddy 使用 Google ML Kit 在手機上直接辨識 QR Code，QR Code 的內容與鏡頭畫面不會被傳送出去。Google ML Kit 會向 Google 傳送匿名的診斷與使用數據，例如手機型號、Android 版本、應用程式名稱與版本、效能數據及錯誤代碼，以改善其服務。這些數據經 HTTPS 加密傳送，不包含您的相片、影片或個人身份資料，Google 亦不會將其分享給其他第三方。CamBuddy 沒有使用任何廣告、統計分析或崩潰回報服務。',
                 sec4Title: '條款變更 (Changes to This Policy)',
@@ -166,11 +207,11 @@
                 navTitle: 'CamBuddy',
                 navHome: '返回首页',
                 pageTitle: '隐私政策 Privacy Policy',
-                lastUpdated: '最后更新日期：2026年11月',
+                lastUpdated: '最后更新日期：2026年12月',
                 introText: 'CamBuddy (本服务) 非常重视您的个人隐私。本隐私政策说明我们如何处理您在访问与使用 CamBuddy 应用程序时的相关数据与权限。',
                 sec1Title: '本地连接与数据隐私 (Local Connectivity & Privacy)',
                 sec1Desc: 'CamBuddy 是一款双机远程相机控制应用程序。“相机主机端”与“遥控端”之间的实时画面、照片与控制指令，只会通过主机端自行建立的配对热点 (Local-Only Hotspot)，或两部手机所连接的同一个 Wi-Fi 网络，在两部手机之间直接传输。',
-                sec1Highlight: '我们不会将您的任何照片、视频、实时画面或个人数据上传至任何云端服务器或第三方。所有拍摄的照片与视频只会保存在您的手机上（“CamBuddy”相册），而且不含任何位置信息。',
+                sec1Highlight: '我们不会将您的任何照片、视频、实时画面或个人数据上传至任何云端服务器或第三方。所有照片与视频只会保存在您的手机上（“CamBuddy”相册）。用 CamBuddy 拍摄的照片与视频不含任何位置信息；“照片编辑”如何处理原照片的信息，请见下文。',
                 sec2Title: '应用程序权限使用说明 (App Permissions)',
                 sec2Desc: '为提供完整的遥控拍摄功能，应用程序会在需要时要求以下系统权限：',
                 permCamTitle: '相机权限 (Camera)：',
@@ -183,6 +224,16 @@
                 permStorageDesc: '只有 Android 9 或以前的手机需要，用于将照片与视频保存到相册（DCIM/CamBuddy）。Android 10 或以后不需要此权限。',
                 permNetTitle: '网络与 Wi-Fi 状态权限 (Network / Wi-Fi)：',
                 permNetDesc: '用于两部手机之间的直接连接，以及让遥控端加入主机的配对热点。CamBuddy 本身不会连接到任何互联网服务器。',
+                sec6Title: '照片编辑 (Photo Editor)',
+                sec6Desc: '“照片编辑”的所有处理都在您的手机上进行，照片不会上传到任何服务器。',
+                editPickTitle: '选择照片：',
+                editPickDesc: '通过 Android 系统的照片选择器打开照片。CamBuddy 只能读取您亲自选择的照片，不需要读取整个相册的权限。',
+                editSaveTitle: '保存：',
+                editSaveDesc: '编辑后的照片会另存为新文件，放在“CamBuddy”相册；原来的照片不会被修改。',
+                editExifTitle: '拍摄信息 (EXIF)：',
+                editExifDesc: '“保留相机 EXIF 信息”默认开启。如原照片含拍摄时间、机型或位置等信息，导出的 JPEG 照片会保留这些信息。如不想保留，可在“导出”中关闭此选项。',
+                editShareTitle: '分享：',
+                editShareDesc: '点击“分享”时，照片会通过 Android 的分享菜单发送到您选择的 App，之后如何处理由该 App 及其隐私政策决定。',
                 sec3Title: '第三方服务 (Third-Party Services)',
                 sec3Desc: 'CamBuddy 使用 Google ML Kit 在手机上直接识别 QR Code，QR Code 的内容与镜头画面不会被发送出去。Google ML Kit 会向 Google 发送匿名的诊断与使用数据，例如手机型号、Android 版本、应用程序名称与版本、性能数据及错误代码，以改善其服务。这些数据经 HTTPS 加密传输，不包含您的照片、视频或个人身份信息，Google 亦不会将其分享给其他第三方。CamBuddy 没有使用任何广告、统计分析或崩溃报告服务。',
                 sec4Title: '条款变更 (Changes to This Policy)',
@@ -195,11 +246,11 @@
                 navTitle: 'CamBuddy',
                 navHome: 'Back to Home',
                 pageTitle: 'Privacy Policy',
-                lastUpdated: 'Last updated: November 2026',
+                lastUpdated: 'Last updated: December 2026',
                 introText: 'CamBuddy values your privacy. This Privacy Policy explains how data and permissions are handled when you use the CamBuddy app.',
                 sec1Title: 'Local Connectivity & Data Privacy',
                 sec1Desc: 'CamBuddy lets one phone remotely control the camera of another. The live preview, photos and control commands travel directly between your two phones, either over the pairing hotspot the Camera Host creates itself (Local-Only Hotspot) or over a Wi-Fi network both phones are on.',
-                sec1Highlight: 'We DO NOT upload your photos, videos, live camera view or personal data to any cloud server or third party. All photos and videos are saved only on your phone (in the "CamBuddy" album) and contain no location data.',
+                sec1Highlight: 'We DO NOT upload your photos, videos, live camera view or personal data to any cloud server or third party. All photos and videos are saved only on your phone (in the "CamBuddy" album). Photos and videos taken with CamBuddy contain no location data; see below for how the Photo Editor handles the details in your original photos.',
                 sec2Title: 'App Permissions',
                 sec2Desc: 'To provide its remote photography features, CamBuddy asks for the following permissions when they are needed:',
                 permCamTitle: 'Camera: ',
@@ -212,6 +263,16 @@
                 permStorageDesc: 'Needed only on Android 9 and earlier, to save photos and videos to your gallery (DCIM/CamBuddy). Android 10 and later need no storage permission.',
                 permNetTitle: 'Network / Wi-Fi state: ',
                 permNetDesc: 'Used for the direct connection between your two phones and for the Controller to join the Camera Host\'s pairing hotspot. CamBuddy itself never connects to any internet server.',
+                sec6Title: 'Photo Editor',
+                sec6Desc: 'All Photo Editor processing happens on your phone; your photos are never uploaded to any server.',
+                editPickTitle: 'Choosing photos: ',
+                editPickDesc: 'Photos are opened through Android\'s system photo picker. CamBuddy can read only the photos you choose, and needs no permission to read your whole gallery.',
+                editSaveTitle: 'Saving: ',
+                editSaveDesc: 'Edited photos are saved as new files in the "CamBuddy" album; your original photos are never changed.',
+                editExifTitle: 'Shooting details (EXIF): ',
+                editExifDesc: '"Preserve Camera EXIF" is on by default. If the original photo holds details such as the capture time, camera model or location, exported JPEG photos keep them. To remove them, turn this option off under Export.',
+                editShareTitle: 'Sharing: ',
+                editShareDesc: 'When you tap Share, the photo is sent through Android\'s share menu to the app you choose; what happens next is up to that app and its privacy policy.',
                 sec3Title: 'Third-Party Services',
                 sec3Desc: 'CamBuddy uses Google ML Kit to read QR codes on your phone; the QR code contents and camera images are never sent anywhere. Google ML Kit sends Google anonymous diagnostic and usage data, such as device model, Android version, app name and version, performance metrics and error codes, to improve its service. This data is encrypted in transit (HTTPS), contains none of your photos, videos or personal identity, and is not shared with other third parties. CamBuddy uses no advertising, analytics or crash-reporting services.',
                 sec4Title: 'Changes to This Privacy Policy',
@@ -239,8 +300,10 @@
             localStorage.setItem('preferredLang', lang);
         }
 
+        // Start with ?lang=zh-HK|zh-CN|en from the link, else the saved language, else Traditional Chinese
         window.onload = function() {
-            const savedLang = localStorage.getItem('preferredLang') || 'zh-HK';
+            const urlLang = new URLSearchParams(location.search).get('lang');
+            const savedLang = langData[urlLang] ? urlLang : (localStorage.getItem('preferredLang') || 'zh-HK');
             document.getElementById('langSelect').value = savedLang;
             changeLanguage(savedLang);
         };
