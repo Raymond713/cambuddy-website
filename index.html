@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CamBuddy - 兩部手機，一張好相（即將上架）</title>
     <meta name="description" content="CamBuddy：一部手機當相機，另一部當遙控器。戶外沒有 Wi-Fi 也能掃 QR Code 連線，並內置相片編輯。">
+    <script>document.documentElement.classList.add('js');</script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +29,7 @@
     </style>
     <style>
         body {
+            overflow-x: clip;
             background: #FBF7F2;
             color: #3B2F2A;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
@@ -41,9 +43,49 @@
             box-shadow: 0 30px 60px -25px rgba(59, 47, 42, 0.45), 0 10px 25px -15px rgba(204, 106, 85, 0.35);
         }
         .phone img { border-radius: 1.75rem; display: block; width: 100%; height: auto; }
+        /* Content eases in as it scrolls into view (hidden only when JS runs, so nothing is lost without it) */
+        .js .reveal { opacity: 0; transform: translateY(24px); }
+        .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+        .js .reveal.in { opacity: 1; transform: none; }
+        /* Phones float gently */
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--r, 0deg)); } }
+        .float { transform: rotate(var(--r, 0deg)); animation: float 6s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+        /* Soft colour clouds drifting behind the hero */
+        @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -24px) scale(1.08); } }
+        .blob { position: absolute; border-radius: 9999px; filter: blur(64px); opacity: .55; animation: drift 14s ease-in-out infinite; pointer-events: none; }
+        /* Cards lift a little on hover */
+        .lift { transition: transform .3s ease, box-shadow .3s ease; }
+        .lift:hover { transform: translateY(-4px); box-shadow: 0 18px 35px -20px rgba(59, 47, 42, .35); }
+        .ico { transition: transform .3s ease; }
+        .lift:hover .ico { transform: rotate(-8deg) scale(1.08); }
+        /* App illustration: the heart beats, a glow flows along the dots, sparkles twinkle (same as the app) */
+        .cb-heart { transform-box: view-box; animation: cbBeat 2.4s linear infinite; }
+        @keyframes cbBeat { 0%, 46%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 24% { transform: scale(1); } 34% { transform: scale(1.06); } }
+        .cb-dot { animation: cbFlow 3s linear infinite; animation-delay: calc(var(--i) * 200ms); }
+        @keyframes cbFlow { 0% { fill-opacity: .35; } 12% { fill-opacity: .95; } 30%, 100% { fill-opacity: .35; } }
+        .cb-sparkle { animation: cbTwinkle 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * 500ms); }
+        @keyframes cbTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+        /* Crop demo */
+        .crop-box { position: absolute; border: 2px solid rgba(255, 255, 255, .9); box-shadow: 0 0 0 9999px rgba(20, 16, 14, .55);
+                    transition: left .6s cubic-bezier(.2, .7, .2, 1), top .6s cubic-bezier(.2, .7, .2, 1), width .6s cubic-bezier(.2, .7, .2, 1), height .6s cubic-bezier(.2, .7, .2, 1); }
+        .crop-box::before, .crop-box::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+        .crop-box::before { border-left: 1px dashed rgba(255, 255, 255, .5); border-right: 1px dashed rgba(255, 255, 255, .5); left: 33.33%; right: 33.33%; }
+        .crop-box::after { border-top: 1px dashed rgba(255, 255, 255, .5); border-bottom: 1px dashed rgba(255, 255, 255, .5); top: 33.33%; bottom: 33.33%; }
+        .crop-box .c { position: absolute; width: 18px; height: 18px; border: 0 solid #CC6A55; }
+        .crop-box .tl { left: -3px; top: -3px; border-left-width: 4px; border-top-width: 4px; }
+        .crop-box .tr { right: -3px; top: -3px; border-right-width: 4px; border-top-width: 4px; }
+        .crop-box .bl { left: -3px; bottom: -3px; border-left-width: 4px; border-bottom-width: 4px; }
+        .crop-box .br { right: -3px; bottom: -3px; border-right-width: 4px; border-bottom-width: 4px; }
+        .ratio-btn { transition: background-color .2s, color .2s, transform .2s; }
+        .ratio-btn:active { transform: scale(.95); }
+        .ratio-btn[aria-pressed="true"] { background: #3B2F2A; color: #FBF7F2; border-color: #3B2F2A; }
         @keyframes beat { 0%, 46%, 100% { transform: scale(1); } 12% { transform: scale(1.18); } 24% { transform: scale(1); } 34% { transform: scale(1.1); } }
         .beat { display: inline-block; animation: beat 2.4s linear infinite; }
-        @media (prefers-reduced-motion: reduce) { .beat { animation: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .beat, .float, .blob, .cb-heart, .cb-dot, .cb-sparkle { animation: none; }
+            .js .reveal { opacity: 1; transform: none; transition: none; }
+            .crop-box { transition: none; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-rose selection:text-white flex flex-col min-h-screen">
@@ -68,18 +110,24 @@
     </nav>
 
     <!-- Hero Section -->
-    <header class="container mx-auto px-6 pt-12 md:pt-16 pb-16 max-w-6xl grid md:grid-cols-2 gap-12 items-center">
+    <header class="relative isolate">
+      <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="blob w-80 h-80 bg-latte" style="left:-4rem; top:2rem;"></div>
+        <div class="blob w-96 h-96" style="right:-6rem; top:-4rem; background:#F2CDB9; animation-delay:-5s;"></div>
+        <div class="blob w-72 h-72 bg-foam" style="left:40%; bottom:-6rem; animation-delay:-9s;"></div>
+      </div>
+      <div class="container mx-auto px-6 pt-12 md:pt-16 pb-16 max-w-6xl grid md:grid-cols-2 gap-12 items-center">
         <div class="text-center md:text-left">
-            <p class="text-rose font-medium text-sm md:text-base mb-4">
+            <p class="reveal text-rose font-medium text-sm md:text-base mb-4">
                 <span data-lang="heroEyebrow">雙機遙控相機 ＋ 相片編輯</span> <span class="beat text-rose">&#10022;</span>
             </p>
-            <h1 class="font-serif text-4xl md:text-6xl leading-tight mb-5 text-cocoa" data-lang-html="heroTitle">
+            <h1 class="reveal font-serif text-4xl md:text-6xl leading-tight mb-5 text-cocoa" style="--d:120ms" data-lang-html="heroTitle">
                 兩部手機，<span class="text-rose inline-block">一張好相</span>
             </h1>
-            <p class="text-cocoa-soft text-base md:text-lg leading-relaxed mb-8 max-w-xl mx-auto md:mx-0" data-lang="heroDesc">
+            <p class="reveal text-cocoa-soft text-base md:text-lg leading-relaxed mb-8 max-w-xl mx-auto md:mx-0" style="--d:240ms" data-lang="heroDesc">
                 一部手機架好當相機，另一部拿在手上看畫面、按快門。戶外沒有 Wi-Fi 也能連線，拍完還可以即時裁剪、改尺寸。
             </p>
-            <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+            <div class="reveal flex flex-col sm:flex-row gap-3 justify-center md:justify-start" style="--d:360ms">
                 <div class="bg-cocoa text-cream px-7 py-3.5 rounded-2xl font-semibold text-base shadow-lg shadow-cocoa/20 flex items-center justify-center gap-2 cursor-default">
                     <i class="fa-brands fa-google-play"></i> <span data-lang="btnDownload">Google Play 即將上架</span>
                 </div>
@@ -88,56 +136,62 @@
                 </a>
             </div>
         </div>
-        <!-- App home page (real emulator screenshot, follows the chosen language) -->
-        <div class="flex justify-center">
-            <div class="phone w-64 md:w-72 rotate-2">
-                <img data-shot="home" src="images/zh-HK/home.webp" alt="CamBuddy home page" width="720" height="1616">
+        <!-- App screens (real emulator screenshots, follow the chosen language): Camera Host behind, home page in front -->
+        <div class="reveal flex justify-center" style="--d:200ms">
+            <div class="relative">
+                <div class="phone float hidden sm:block absolute w-44 md:w-52 -left-28 md:-left-36 top-20 opacity-95" style="--r:-8deg; --fd:-3s;">
+                    <img data-shot="host" src="images/zh-HK/host.webp" alt="" width="720" height="1616">
+                </div>
+                <div class="phone float relative w-64 md:w-72" style="--r:3deg;">
+                    <img data-shot="home" src="images/zh-HK/home.webp" alt="CamBuddy home page" width="720" height="1616">
+                </div>
             </div>
         </div>
+      </div>
     </header>
 
     <!-- Remote shooting features -->
     <section id="features" class="py-20 bg-white/60 border-y border-stroke">
         <div class="container mx-auto px-6 max-w-6xl">
-            <p class="text-center text-rose font-medium text-sm mb-3" data-lang="remoteEyebrow">遙控拍攝</p>
-            <h2 class="font-serif text-3xl md:text-4xl text-center mb-4 text-cocoa" data-lang="featuresTitle">一個人也能拍出好照片</h2>
-            <p class="text-center text-cocoa-soft mb-14 text-sm md:text-base max-w-xl mx-auto" data-lang="featuresSubtitle">專為情侶合照、旅行和自拍創作而設</p>
+            <p class="reveal text-center text-rose font-medium text-sm mb-3" data-lang="remoteEyebrow">遙控拍攝</p>
+            <h2 class="reveal font-serif text-3xl md:text-4xl text-center mb-4 text-cocoa" data-lang="featuresTitle">一個人也能拍出好照片</h2>
+            <p class="reveal text-center text-cocoa-soft mb-14 text-sm md:text-base max-w-xl mx-auto" data-lang="featuresSubtitle">專為情侶合照、旅行和自拍創作而設</p>
 
             <div class="grid lg:grid-cols-[1fr_17rem] gap-12 items-center">
                 <div class="grid sm:grid-cols-2 gap-5">
-                    <div class="p-6 bg-white rounded-3xl border border-stroke shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-cocoa text-cream flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-qrcode"></i></div>
+                    <div class="reveal lift p-6 bg-white rounded-3xl border border-stroke shadow-sm" style="--d:0ms">
+                        <div class="ico w-12 h-12 rounded-2xl bg-cocoa text-cream flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-qrcode"></i></div>
                         <h3 class="text-lg font-semibold mb-2 text-cocoa" data-lang="f1Title">掃 QR Code 即連線</h3>
                         <p class="text-cocoa-soft leading-relaxed text-sm" data-lang="f1Desc">當沒有 Wi-Fi 時，主機會自動建立配對熱點，遙控端掃一掃 QR Code 就連上，密碼自動輸入。兩部手機在同一個 Wi-Fi 時，更會自動連線。</p>
                     </div>
-                    <div class="p-6 bg-white rounded-3xl border border-stroke shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-rose text-white flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-hand-pointer"></i></div>
+                    <div class="reveal lift p-6 bg-white rounded-3xl border border-stroke shadow-sm" style="--d:90ms">
+                        <div class="ico w-12 h-12 rounded-2xl bg-rose text-white flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-hand-pointer"></i></div>
                         <h3 class="text-lg font-semibold mb-2 text-cocoa" data-lang="f2Title">畫面清爽・手勢縮放</h3>
                         <p class="text-cocoa-soft leading-relaxed text-sm" data-lang="f2Desc">控制列會自動隱藏，點一下畫面就出現，取景不被遮擋。支援雙指捏合縮放，倍率即時顯示。</p>
                     </div>
-                    <div class="p-6 bg-white rounded-3xl border border-stroke shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-foam text-cocoa flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-sliders"></i></div>
+                    <div class="reveal lift p-6 bg-white rounded-3xl border border-stroke shadow-sm" style="--d:0ms">
+                        <div class="ico w-12 h-12 rounded-2xl bg-foam text-cocoa flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-sliders"></i></div>
                         <h3 class="text-lg font-semibold mb-2 text-cocoa" data-lang="f3Title">新舊手機都適用</h3>
                         <p class="text-cocoa-soft leading-relaxed text-sm" data-lang="f3Desc">自動讀取每部手機不同的鏡頭倍率與曝光補償（EV）範圍，新舊 Android 手機都能順暢使用。</p>
                     </div>
-                    <div class="p-6 bg-white rounded-3xl border border-stroke shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-cocoa text-cream flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-video"></i></div>
+                    <div class="reveal lift p-6 bg-white rounded-3xl border border-stroke shadow-sm" style="--d:90ms">
+                        <div class="ico w-12 h-12 rounded-2xl bg-cocoa text-cream flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-video"></i></div>
                         <h3 class="text-lg font-semibold mb-2 text-cocoa" data-lang="f4Title">拍照錄影一手掌握</h3>
                         <p class="text-cocoa-soft leading-relaxed text-sm" data-lang="f4Desc">遙控端一鍵切換拍照與錄影，並可控制閃光燈與手電筒。按下快門時畫面閃一下，拍到沒有一看便知。</p>
                     </div>
-                    <div class="p-6 bg-white rounded-3xl border border-stroke shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-rose text-white flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-images"></i></div>
+                    <div class="reveal lift p-6 bg-white rounded-3xl border border-stroke shadow-sm" style="--d:0ms">
+                        <div class="ico w-12 h-12 rounded-2xl bg-rose text-white flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-images"></i></div>
                         <h3 class="text-lg font-semibold mb-2 text-cocoa" data-lang="f5Title">即拍即看</h3>
                         <p class="text-cocoa-soft leading-relaxed text-sm" data-lang="f5Desc">拍完的相片立即傳回遙控端，在快門旁顯示縮圖，點一下就能全螢幕查看，不用走回主機那邊。</p>
                     </div>
-                    <div class="p-6 bg-white rounded-3xl border border-stroke shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-foam text-cocoa flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-battery-half"></i></div>
+                    <div class="reveal lift p-6 bg-white rounded-3xl border border-stroke shadow-sm" style="--d:90ms">
+                        <div class="ico w-12 h-12 rounded-2xl bg-foam text-cocoa flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-battery-half"></i></div>
                         <h3 class="text-lg font-semibold mb-2 text-cocoa" data-lang="f6Title">省電又整齊</h3>
                         <p class="text-cocoa-soft leading-relaxed text-sm" data-lang="f6Desc">連線後主機螢幕會自動變暗省電，鏡頭照常運作。相片與影片集中存放在「CamBuddy」相簿，容易找。</p>
                     </div>
                 </div>
-                <figure class="flex flex-col items-center">
-                    <div class="phone w-60">
+                <figure class="reveal flex flex-col items-center">
+                    <div class="phone float w-60" style="--fd:-2s;">
                         <img data-shot="host" src="images/zh-HK/host.webp" alt="Camera Host pairing QR code" width="720" height="1616" loading="lazy">
                     </div>
                     <figcaption class="text-cocoa-soft text-sm mt-4 text-center" data-lang="hostCaption">主機端顯示配對 QR Code</figcaption>
@@ -148,12 +202,12 @@
 
     <!-- Photo editor -->
     <section id="editor" class="py-20 container mx-auto px-6 max-w-6xl">
-        <p class="text-center text-rose font-medium text-sm mb-3" data-lang="editorEyebrow">相片編輯</p>
-        <h2 class="font-serif text-3xl md:text-4xl text-center mb-4 text-cocoa" data-lang="editorTitle">拍完即修，一張或多張都得</h2>
-        <p class="text-center text-cocoa-soft mb-14 text-sm md:text-base max-w-2xl mx-auto leading-relaxed" data-lang="editorDesc">內置相片編輯器，從相簿選相片就可以裁剪、旋轉、改尺寸，最多 50 張一起處理，再存回「CamBuddy」相簿或直接分享。</p>
+        <p class="reveal text-center text-rose font-medium text-sm mb-3" data-lang="editorEyebrow">相片編輯</p>
+        <h2 class="reveal font-serif text-3xl md:text-4xl text-center mb-4 text-cocoa" data-lang="editorTitle">拍完即修，一張或多張都得</h2>
+        <p class="reveal text-center text-cocoa-soft mb-14 text-sm md:text-base max-w-2xl mx-auto leading-relaxed" data-lang="editorDesc">內置相片編輯器，從相簿選相片就可以裁剪、旋轉、改尺寸，最多 50 張一起處理，再存回「CamBuddy」相簿或直接分享。</p>
 
         <div class="grid lg:grid-cols-[auto_1fr] gap-12 items-center">
-            <div class="flex justify-center gap-4 md:gap-5">
+            <div class="reveal flex justify-center gap-4 md:gap-5">
                 <figure class="flex flex-col items-center">
                     <div class="phone w-32 sm:w-44 md:w-52">
                         <img data-shot="welcome" src="images/zh-HK/welcome.webp" alt="Photo editor start screen" width="720" height="1616" loading="lazy">
@@ -169,29 +223,51 @@
             </div>
 
             <div class="grid sm:grid-cols-2 gap-x-8 gap-y-7">
-                <div class="flex gap-4">
+                <div class="reveal flex gap-4" style="--d:0ms">
                     <div class="w-11 h-11 shrink-0 rounded-full bg-foam text-rose flex items-center justify-center"><i class="fa-solid fa-crop-simple"></i></div>
                     <div><h3 class="font-semibold text-cocoa mb-1" data-lang="e1Title">裁剪</h3><p class="text-cocoa-soft text-sm leading-relaxed" data-lang="e1Desc">拖曳邊角自由裁剪，或選用原圖比例、1:1、4:5 IG、4:3、3:4、16:9、9:16 等常用比例。</p></div>
                 </div>
-                <div class="flex gap-4">
+                <div class="reveal flex gap-4" style="--d:90ms">
                     <div class="w-11 h-11 shrink-0 rounded-full bg-foam text-rose flex items-center justify-center"><i class="fa-solid fa-rotate-right"></i></div>
                     <div><h3 class="font-semibold text-cocoa mb-1" data-lang="e2Title">旋轉與翻轉</h3><p class="text-cocoa-soft text-sm leading-relaxed" data-lang="e2Desc">向左或向右轉 90°、轉 180°，亦可左右或上下翻轉。</p></div>
                 </div>
-                <div class="flex gap-4">
+                <div class="reveal flex gap-4" style="--d:0ms">
                     <div class="w-11 h-11 shrink-0 rounded-full bg-foam text-rose flex items-center justify-center"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></div>
                     <div><h3 class="font-semibold text-cocoa mb-1" data-lang="e3Title">改尺寸</h3><p class="text-cocoa-soft text-sm leading-relaxed" data-lang="e3Desc">用百分比或像素調整大小，可鎖定長寬比例，並有 1080px、1920px 等常用預設。</p></div>
                 </div>
-                <div class="flex gap-4">
+                <div class="reveal flex gap-4" style="--d:90ms">
                     <div class="w-11 h-11 shrink-0 rounded-full bg-foam text-rose flex items-center justify-center"><i class="fa-solid fa-vector-square"></i></div>
                     <div><h3 class="font-semibold text-cocoa mb-1" data-lang="e4Title">傾斜</h3><p class="text-cocoa-soft text-sm leading-relaxed" data-lang="e4Desc">分別調整水平和垂直傾斜，空出的邊角可以填透明、白色或黑色。</p></div>
                 </div>
-                <div class="flex gap-4">
+                <div class="reveal flex gap-4" style="--d:0ms">
                     <div class="w-11 h-11 shrink-0 rounded-full bg-foam text-rose flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></div>
                     <div><h3 class="font-semibold text-cocoa mb-1" data-lang="e5Title">批量處理</h3><p class="text-cocoa-soft text-sm leading-relaxed" data-lang="e5Desc">一次選最多 50 張相片，套用同一組設定，左右滑動逐張查看，再一鍵全部儲存或全部分享。</p></div>
                 </div>
-                <div class="flex gap-4">
+                <div class="reveal flex gap-4" style="--d:90ms">
                     <div class="w-11 h-11 shrink-0 rounded-full bg-foam text-rose flex items-center justify-center"><i class="fa-solid fa-file-export"></i></div>
                     <div><h3 class="font-semibold text-cocoa mb-1" data-lang="e6Title">匯出設定</h3><p class="text-cocoa-soft text-sm leading-relaxed" data-lang="e6Desc">可選 JPEG、PNG 或 WebP 格式及品質，並可選擇保留或清除拍攝資料（EXIF）。</p></div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Try it: the same crop ratios as the app, on a sample picture -->
+        <div class="reveal mt-16 bg-white rounded-3xl border border-stroke p-5 md:p-8 grid md:grid-cols-[1fr_17rem] gap-8 items-center">
+            <div id="cropStage" class="relative rounded-2xl overflow-hidden bg-espresso select-none">
+                <img src="images/demo-sunset.webp" alt="Sample photo" class="w-full h-auto block" width="1200" height="800" loading="lazy">
+                <div id="cropBox" class="crop-box" style="left:0; top:0; width:100%; height:100%;">
+                    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+                </div>
+            </div>
+            <div>
+                <p class="text-rose text-sm font-medium mb-2" data-lang="demoEyebrow">試試看</p>
+                <h3 class="font-serif text-2xl text-cocoa mb-2" data-lang="demoTitle">一按就換裁剪比例</h3>
+                <p class="text-cocoa-soft text-sm leading-relaxed mb-5" data-lang="demoDesc">和 App 一樣的常用比例，點一下看看效果。</p>
+                <div class="flex flex-wrap gap-2" id="ratioBtns">
+                    <button type="button" class="ratio-btn px-3.5 py-1.5 rounded-xl border border-stroke bg-foam text-cocoa text-sm" data-ratio="0" aria-pressed="true" data-lang="ratioOriginal">原圖比例</button>
+                    <button type="button" class="ratio-btn px-3.5 py-1.5 rounded-xl border border-stroke bg-foam text-cocoa text-sm" data-ratio="1" aria-pressed="false">1:1</button>
+                    <button type="button" class="ratio-btn px-3.5 py-1.5 rounded-xl border border-stroke bg-foam text-cocoa text-sm" data-ratio="0.8" aria-pressed="false">4:5 IG</button>
+                    <button type="button" class="ratio-btn px-3.5 py-1.5 rounded-xl border border-stroke bg-foam text-cocoa text-sm" data-ratio="1.7778" aria-pressed="false">16:9</button>
+                    <button type="button" class="ratio-btn px-3.5 py-1.5 rounded-xl border border-stroke bg-foam text-cocoa text-sm" data-ratio="0.5625" aria-pressed="false">9:16</button>
                 </div>
             </div>
         </div>
@@ -200,21 +276,62 @@
     <!-- How it works -->
     <section id="howitworks" class="py-20 bg-latte/50 border-y border-stroke">
         <div class="container mx-auto px-6 max-w-5xl">
-            <h2 class="font-serif text-3xl md:text-4xl text-center mb-4 text-cocoa" data-lang="howTitle">簡單三步，輕鬆遙控拍攝</h2>
-            <p class="text-center text-cocoa-soft mb-14 text-sm md:text-base" data-lang="howSubtitle">不用複雜設定，打開就可以拍</p>
+            <h2 class="reveal font-serif text-3xl md:text-4xl text-center mb-4 text-cocoa" data-lang="howTitle">簡單三步，輕鬆遙控拍攝</h2>
+            <p class="reveal text-center text-cocoa-soft mb-14 text-sm md:text-base" data-lang="howSubtitle">不用複雜設定，打開就可以拍</p>
+
+            <div class="reveal max-w-2xl mx-auto mb-12 rounded-3xl overflow-hidden border border-stroke shadow-sm">
+                <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Camera Host and Controller linked" class="w-full h-auto block">
+                <rect width="320" height="180" fill="#EFE3D8"/>
+                <path d="M236.00,44.00a26.00,26.00 0,1 1,52.00,0a26.00,26.00 0,1 1,-52.00,0Z" fill="#F2CDB9"/>
+                <path d="M0,150Q70,118 150,140T320,132V180H0Z" fill="#E6D3C4"/>
+                <path d="M0,162Q90,146 180,160T320,156V180H0Z" fill="#DCC6B5"/>
+                <path d="M84,104L62,160M84,104L106,160M84,104L84,158" fill="none" stroke="#7A5E50" stroke-width="3" stroke-linecap="round"/>
+                <path d="M81,96h6a3,3 0,0 1,3,3v4a3,3 0,0 1,-3,3h-6a3,3 0,0 1,-3,-3v-4a3,3 0,0 1,3,-3Z" fill="#7A5E50"/>
+                <path d="M63,48h42a9,9 0,0 1,9,9v28a9,9 0,0 1,-9,9h-42a9,9 0,0 1,-9,-9v-28a9,9 0,0 1,9,-9Z" fill="#3B2F2A"/>
+                <path d="M64,52h40a6,6 0,0 1,6,6v26a6,6 0,0 1,-6,6h-40a6,6 0,0 1,-6,-6v-26a6,6 0,0 1,6,-6Z" fill="#FBF7F2"/>
+                <path d="M101.80,58.00a2.20,2.20 0,1 1,4.40,0a2.20,2.20 0,1 1,-4.40,0Z" fill="#7A5E50"/>
+                <path d="M79.00,66.00a5.00,5.00 0,1 1,10.00,0a5.00,5.00 0,1 1,-10.00,0Z" fill="#CC6A55"/>
+                <path d="M75,88Q75,74 84,74Q93,74 93,88Z" fill="#CC6A55"/>
+                <g transform="rotate(-10 236 104)">
+                <path d="M226,70h20a9,9 0,0 1,9,9v50a9,9 0,0 1,-9,9h-20a9,9 0,0 1,-9,-9v-50a9,9 0,0 1,9,-9Z" fill="#3B2F2A"/>
+                <path d="M226,75h20a5,5 0,0 1,5,5v40a5,5 0,0 1,-5,5h-20a5,5 0,0 1,-5,-5v-40a5,5 0,0 1,5,-5Z" fill="#FBF7F2"/>
+                <path d="M231.00,96.00a5.00,5.00 0,1 1,10.00,0a5.00,5.00 0,1 1,-10.00,0Z" fill="#CC6A55" fill-opacity="0.35"/>
+                <path d="M227,118Q227,106 236,106Q245,106 245,118Z" fill="#CC6A55" fill-opacity="0.35"/>
+                <path d="M232.40,131.00a3.60,3.60 0,1 1,7.20,0a3.60,3.60 0,1 1,-7.20,0Z" fill="#CC6A55"/>
+                </g>
+                <path d="M216,152a20,4 0,1 1,40,0a20,4 0,1 1,-40,0Z" fill="#7A5E50" fill-opacity="0.18"/>
+                <path d="M116.10,62.00a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:0"/>
+                <path d="M124.65,54.93a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:1"/>
+                <path d="M133.19,49.70a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:2"/>
+                <path d="M141.74,46.33a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:3"/>
+                <path d="M150.28,44.81a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:4"/>
+                <path d="M175.92,51.36a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:5"/>
+                <path d="M184.46,57.24a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:6"/>
+                <path d="M193.01,64.98a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:7"/>
+                <path d="M201.55,74.56a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:8"/>
+                <path d="M210.10,86.00a1.90,1.90 0,1 1,3.80,0a1.90,1.90 0,1 1,-3.80,0Z" fill="#7A5E50" fill-opacity="0.35" class="cb-dot" style="--i:9"/>
+                <g class="cb-heart" style="transform-origin:165px 47px">
+                <path d="M165.0,53.65C153.3,46.0 156.9,37.0 165.0,42.85C173.1,37.0 176.7,46.0 165.0,53.65Z" fill="#CC6A55"/>
+                </g>
+                <path d="M36,28Q37.08,32.92 42,34Q37.08,35.08 36,40Q34.92,35.08 30,34Q34.92,32.92 36,28Z" fill="#FFFFFF" class="cb-sparkle" style="--i:1"/>
+                <path d="M292,87Q292.9,91.1 297,92Q292.9,92.9 292,97Q291.1,92.9 287,92Q291.1,91.1 292,87Z" fill="#FFFFFF" class="cb-sparkle" style="--i:2"/>
+                <path d="M140,106Q140.72,109.28 144,110Q140.72,110.72 140,114Q139.28,110.72 136,110Q139.28,109.28 140,106Z" fill="#CC6A55" fill-opacity="0.70"/>
+                <path d="M206,25.5Q206.81,29.19 210.5,30Q206.81,30.81 206,34.5Q205.19,30.81 201.5,30Q205.19,29.19 206,25.5Z" fill="#FFFFFF" class="cb-sparkle" style="--i:3"/>
+                </svg>
+            </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-white p-7 rounded-3xl border border-stroke text-center">
+                <div class="reveal lift bg-white p-7 rounded-3xl border border-stroke text-center" style="--d:0ms">
                     <div class="w-10 h-10 rounded-full bg-cocoa text-cream font-semibold flex items-center justify-center mx-auto mb-4 text-sm">1</div>
                     <h3 class="font-semibold text-cocoa mb-2" data-lang="step1Title">開啟相機主機端</h3>
                     <p class="text-sm text-cocoa-soft leading-relaxed" data-lang="step1Desc">把作為相機的手機架好，點選「相機主機端」。畫面會顯示配對 QR Code；如果沒有出現，按右上角的 QR 圖示即可。</p>
                 </div>
-                <div class="bg-white p-7 rounded-3xl border border-stroke text-center">
+                <div class="reveal lift bg-white p-7 rounded-3xl border border-stroke text-center" style="--d:120ms">
                     <div class="w-10 h-10 rounded-full bg-rose text-white font-semibold flex items-center justify-center mx-auto mb-4 text-sm">2</div>
                     <h3 class="font-semibold text-cocoa mb-2" data-lang="step2Title">掃碼連線</h3>
                     <p class="text-sm text-cocoa-soft leading-relaxed" data-lang="step2Desc">拿起另一部手機點選「遙控端」，掃描主機的 QR Code 就完成配對。</p>
                 </div>
-                <div class="bg-white p-7 rounded-3xl border border-stroke text-center">
+                <div class="reveal lift bg-white p-7 rounded-3xl border border-stroke text-center" style="--d:240ms">
                     <div class="w-10 h-10 rounded-full bg-cocoa text-cream font-semibold flex items-center justify-center mx-auto mb-4 text-sm">3</div>
                     <h3 class="font-semibold text-cocoa mb-2" data-lang="step3Title">遙控拍攝</h3>
                     <p class="text-sm text-cocoa-soft leading-relaxed" data-lang="step3Desc">在遙控端即時看畫面、雙指縮放、調整 EV，遙控拍照或錄影。拍完可以用「相片編輯」修相。</p>
@@ -225,7 +342,7 @@
 
     <!-- Status / Pre-launch -->
     <section id="download" class="container mx-auto px-6 py-20 text-center max-w-3xl">
-        <div class="bg-cocoa text-cream rounded-3xl p-8 md:p-12 shadow-2xl shadow-cocoa/25 flex flex-col items-center">
+        <div class="reveal bg-cocoa text-cream rounded-3xl p-8 md:p-12 shadow-2xl shadow-cocoa/25 flex flex-col items-center">
             <img src="icon.png" alt="" class="w-16 h-16 rounded-2xl mb-6 border border-white/10">
             <h2 class="font-serif text-3xl mb-4" data-lang="statusTitle">即將於 Google Play 上架</h2>
             <p class="text-cocoa-desc mb-8 text-sm md:text-base max-w-md mx-auto leading-relaxed" data-lang="statusDesc">CamBuddy 正在進行最後測試，敬請期待全新奶茶色設計、雙機遙控和相片編輯功能！</p>
@@ -292,6 +409,10 @@
                 e5Desc: '一次選最多 50 張相片，套用同一組設定，左右滑動逐張查看，再一鍵全部儲存或全部分享。',
                 e6Title: '匯出設定',
                 e6Desc: '可選 JPEG、PNG 或 WebP 格式及品質，並可選擇保留或清除拍攝資料（EXIF）。',
+                demoEyebrow: '試試看',
+                demoTitle: '一按就換裁剪比例',
+                demoDesc: '和 App 一樣的常用比例，點一下看看效果。',
+                ratioOriginal: '原圖比例',
                 howTitle: '簡單三步，輕鬆遙控拍攝',
                 howSubtitle: '不用複雜設定，打開就可以拍',
                 step1Title: '開啟相機主機端',
@@ -350,6 +471,10 @@
                 e5Desc: '一次选最多 50 张照片，套用同一组设置，左右滑动逐张查看，再一键全部保存或全部分享。',
                 e6Title: '导出设置',
                 e6Desc: '可选 JPEG、PNG 或 WebP 格式及质量，并可选择保留或清除拍摄信息（EXIF）。',
+                demoEyebrow: '试试看',
+                demoTitle: '一点就换裁剪比例',
+                demoDesc: '和 App 一样的常用比例，点一下看看效果。',
+                ratioOriginal: '原图比例',
                 howTitle: '简单三步，轻松遥控拍摄',
                 howSubtitle: '不用复杂设置，打开就可以拍',
                 step1Title: '打开相机主机端',
@@ -408,6 +533,10 @@
                 e5Desc: 'Pick up to 50 photos, apply one set of settings, swipe through them one by one, then save or share them all in one tap.',
                 e6Title: 'Export Options',
                 e6Desc: 'Choose JPEG, PNG or WebP and the quality, and keep or remove the shooting details (EXIF).',
+                demoEyebrow: 'Try it',
+                demoTitle: 'Switch crop ratios in one tap',
+                demoDesc: 'The same common ratios as in the app. Tap one to see it.',
+                ratioOriginal: 'Original',
                 howTitle: '3 Easy Steps to Shoot',
                 howSubtitle: 'No fiddly setup: open it and start shooting',
                 step1Title: 'Open Camera Host',
@@ -449,6 +578,43 @@
             localStorage.setItem('preferredLang', lang);
         }
 
+        // Reveal content as it scrolls into view
+        function setupReveal() {
+            const items = document.querySelectorAll('.reveal');
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            items.forEach(el => io.observe(el));
+        }
+
+        // Crop demo: the largest centred box of the chosen ratio; cycles by itself until someone taps a ratio
+        function setupCropDemo() {
+            const stage = document.getElementById('cropStage');
+            const box = document.getElementById('cropBox');
+            const buttons = [...document.querySelectorAll('#ratioBtns .ratio-btn')];
+            if (!stage || !box || !buttons.length) return;
+            const imageRatio = 1200 / 800;
+            function show(btn) {
+                const r = parseFloat(btn.dataset.ratio);
+                let w = 1, h = 1;                       // fractions of the picture
+                if (r > 0) { if (r > imageRatio) { h = imageRatio / r; } else { w = r / imageRatio; } }
+                box.style.width = (w * 100) + '%';
+                box.style.height = (h * 100) + '%';
+                box.style.left = ((1 - w) * 50) + '%';
+                box.style.top = ((1 - h) * 50) + '%';
+                buttons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+            }
+            let index = 0, timer = null, touched = false;
+            const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+            const start = () => { if (!timer) timer = setInterval(() => { index = (index + 1) % buttons.length; show(buttons[index]); }, 2600); };
+            buttons.forEach((b, i) => b.addEventListener('click', () => { touched = true; stop(); index = i; show(b); }));
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+            // Only cycle while the demo is on screen, and never again once someone has tapped a ratio
+            new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !touched) start(); else stop(); }), { threshold: 0.4 }).observe(stage);
+        }
+
         // Start with ?lang=zh-HK|zh-CN|en from the link, else the saved language, else Traditional Chinese
         document.addEventListener('DOMContentLoaded', function () {
             const urlLang = new URLSearchParams(location.search).get('lang');
@@ -456,6 +622,8 @@
             const langSelect = document.getElementById('langSelect');
             if (langSelect) langSelect.value = savedLang;
             changeLanguage(savedLang);
+            setupReveal();
+            setupCropDemo();
         });
     </script>
 </body>
